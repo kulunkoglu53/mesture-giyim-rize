@@ -305,3 +305,13 @@ html.kayinca-intro-seen .kayinca-intro{display:none!important}
 @keyframes kayinca-punchline-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.kayinca-punchline{font-size:14px;margin-top:-8px}.kayinca-smile{font-size:30px}}
 @media(prefers-reduced-motion:reduce){.kayinca-punchline{animation:none}.kayinca-smile{display:none}}
+
+/* Staged opening reveal and celebratory firework bursts. */
+.kayinca-card h1,.kayinca-greeting,.kayinca-punchline{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.kayinca-card h1{transition-delay:.05s}
+.kayinca-intro.reveal-deal .kayinca-card h1,.kayinca-intro.reveal-smiles .kayinca-greeting,.kayinca-intro.reveal-smiles .kayinca-punchline{opacity:1;transform:translateY(0) scale(1)}
+.kayinca-intro.reveal-smiles .kayinca-greeting{transition-delay:.1s}.kayinca-intro.reveal-smiles .kayinca-punchline{transition-delay:.32s}
+.kayinca-firework{position:absolute;width:46px;height:46px;border-radius:50%;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 5deg,var(--firework-color) 0deg 3deg,transparent 3deg 22deg);mask-image:radial-gradient(circle,#000 0 4%,transparent 75%);animation:kayinca-firework-burst 1.45s cubic-bezier(.1,.7,.1,1) var(--firework-delay,0s) both}
+@keyframes kayinca-firework-burst{0%{opacity:0;transform:scale(.1) rotate(0)}15%{opacity:1}70%{opacity:.9;transform:scale(2.4) rotate(38deg)}100%{opacity:0;transform:scale(3.2) rotate(70deg)}}
+.kayinca-punchline{margin:-8px auto 22px;max-width:390px;color:#6f5144;font:600 clamp(14px,3.5vw,17px)/1.55 "DM Sans",sans-serif}
+@media(prefers-reduced-motion:reduce){.kayinca-card h1,.kayinca-greeting,.kayinca-punchline{transition:none}.kayinca-firework{animation-duration:.5s!important}}

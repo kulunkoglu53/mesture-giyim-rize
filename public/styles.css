@@ -315,3 +315,19 @@ html.kayinca-intro-seen .kayinca-intro{display:none!important}
 @keyframes kayinca-firework-burst{0%{opacity:0;transform:scale(.1) rotate(0)}15%{opacity:1}70%{opacity:.9;transform:scale(2.4) rotate(38deg)}100%{opacity:0;transform:scale(3.2) rotate(70deg)}}
 .kayinca-punchline{margin:-8px auto 22px;max-width:390px;color:#6f5144;font:600 clamp(14px,3.5vw,17px)/1.55 "DM Sans",sans-serif}
 @media(prefers-reduced-motion:reduce){.kayinca-card h1,.kayinca-greeting,.kayinca-punchline{transition:none}.kayinca-firework{animation-duration:.5s!important}}
+/* Short first-visit greeting and aligned mobile menu close icon. */
+.luxury-header{border-bottom:0!important;box-shadow:none!important}
+.luxury-header .header-start>.menu-toggle[aria-expanded=true] span{position:absolute;left:50%;top:50%;margin:0;transform-origin:center;transition:transform .18s ease,opacity .18s ease}
+.luxury-header .header-start>.menu-toggle[aria-expanded=true] span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
+.luxury-header .header-start>.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0;transform:translate(-50%,-50%) scaleX(.2)}
+.luxury-header .header-start>.menu-toggle[aria-expanded=true] span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
+.kayinca-intro{transition:opacity .25s ease,visibility .25s ease}
+.kayinca-card{padding:clamp(24px,6vw,42px) clamp(20px,5vw,40px)}
+.kayinca-brand{margin-bottom:16px}
+.kayinca-kicker{margin-bottom:8px}
+.kayinca-card h1,.kayinca-greeting{opacity:1;transform:none;transition:none}
+.kayinca-card h1{font-size:clamp(34px,8vw,56px)}
+.kayinca-greeting{margin:14px 0 8px;font-style:normal}
+.kayinca-smiley{display:block;font-size:clamp(36px,9vw,54px);line-height:1}
+@media(max-width:600px){.kayinca-card{padding:34px 22px}.kayinca-card h1{font-size:clamp(32px,9vw,46px)}}
+@media(prefers-reduced-motion:reduce){.kayinca-intro{transition:opacity .2s ease,visibility .2s ease}}

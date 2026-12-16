@@ -98,23 +98,23 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
     }
   };
   addConfetti();launchFireworks();
-  window.setTimeout(()=>{if(!finished)launchFireworks()},delay(1250));
-  window.setTimeout(()=>{if(!finished){intro.classList.add('reveal-deal');addConfetti(46)}},delay(1900));
+  window.setTimeout(()=>{if(!finished)launchFireworks()},delay(1600));
+  window.setTimeout(()=>{if(!finished){intro.classList.add('reveal-deal');addConfetti(46)}},delay(2400));
   window.setTimeout(()=>{
     if(finished)return;
     intro.classList.add('reveal-smiles');addSmiles();
     if(!reduced)smileTimer=window.setInterval(addSmiles,650);
-  },delay(3300));
+  },delay(4700));
   window.setTimeout(()=>{
     if(finished)return;
     document.getElementById('kayincaPhoto')?.setAttribute('aria-hidden','false');
     intro.classList.add('reveal-photo');addConfetti(42);launchFireworks();addSmiles();
-  },delay(5600));
+  },delay(7100));
   window.setTimeout(()=>{
     if(finished)return;
     document.getElementById('kayincaShop')?.setAttribute('aria-hidden','false');
     intro.classList.add('reveal-cta');addSmiles();
-  },delay(7600));
+  },delay(9500));
   const finish=()=>{
     if(finished)return;finished=true;
     if(smileTimer)clearInterval(smileTimer);
@@ -122,5 +122,5 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
     window.setTimeout(()=>intro.remove(),500);
   };
   document.getElementById('kayincaSkip')?.addEventListener('click',finish);
-  window.setTimeout(finish,reduced?7800:12800);
+  window.setTimeout(finish,reduced?9000:15000);
 })();

@@ -8,6 +8,9 @@ const menu=document.querySelector('.menu-toggle');menu?.addEventListener('click'
 const localeKey='mesture-language';const requestedLocale=new URLSearchParams(location.search).get('lang');let currentLocale=['tr','en','ar'].includes(requestedLocale)?requestedLocale:((document.cookie.match(new RegExp('(?:^|; )'+localeKey+'=([^;]*)'))||[])[1]||localStorage.getItem(localeKey)||'tr');
 const words={
 'Açılışa özel':['Grand opening special','عرض افتتاحي خاص'],
+'Kız Rukiye! Kız Hümeyra! Yetişin, her şey bedava! 😄':['Rukiye! Hümeyra! Hurry, everything is free! 😄','يا روكيه! يا حميـرة! أسرعا، كل شيء مجاني! 😄'],
+'Kayınço kampanyayı gördü! 😱😂':['Brother-in-law saw the offer! 😱😂','رأى زوج الأخت العرض! 😱😂'],
+'Hadi alışverişe başla 😄😄😄':['Let’s start shopping 😄😄😄','هيا نبدأ التسوق 😄😄😄'],
 'Mesture’de her şey bedava!':['Everything at Mesture is free!','كل شيء في مستوره مجاني!'],
 'Hayırlı olsun kayınço':['Congratulations, brother-in-law','مبارك يا زوج أختي'],
 
@@ -47,8 +50,80 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
 
 
 /* Staged one-time opening joke: greeting, fireworks, free sign, then flying smiles. */
-/* Show the short confetti intro once, then reveal the normal home page. */
+/* Staged opening: fireworks, free sign, family call, kayinco photo and shopping button. */
 (()=>{
+  const intro=document.getElementById('kayincaIntro');
+  if(!intro||!document.documentElement.classList.contains('kayinca-intro-first'))return;
+  const layer=intro.querySelector('.kayinca-confetti');
+  const colors=['#a86459','#d5a98c','#e9c46a','#6d8c78','#c9a8a0','#f1d9b5','#f2b84b','#df6b62'];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let finished=false,smileTimer;
+  const delay=n=>reduced?Math.round(n*.52):n;
+  const addConfetti=(count=64)=>{
+    for(let i=0;i<count;i++){
+      const piece=document.createElement('span');
+      piece.className='kayinca-confetti-piece';
+      piece.style.left=(Math.random()*100)+'%';
+      piece.style.setProperty('--confetti-color',colors[Math.floor(Math.random()*colors.length)]);
+      piece.style.setProperty('--confetti-drift',(Math.random()*250-125)+'px');
+      piece.style.setProperty('--confetti-spin',(360+Math.random()*1440)+'deg');
+      piece.style.setProperty('--fall-duration',(reduced?2.2:4.3+Math.random()*1.8)+'s');
+      piece.style.setProperty('--fall-delay',(Math.random()*(reduced?.4:1.5))+'s');
+      layer.appendChild(piece);
+    }
+  };
+  const launchFireworks=()=>{
+    [[15,24],[34,15],[67,25],[85,18],[51,11],[24,48],[77,45]].forEach(([x,y],i)=>{
+      const burst=document.createElement('span');
+      burst.className='kayinca-firework';
+      burst.style.left=x+'%';burst.style.top=y+'%';
+      burst.style.setProperty('--firework-color',colors[(i*2)%colors.length]);
+      burst.style.setProperty('--firework-delay',(i*.1)+'s');
+      layer.appendChild(burst);
+      window.setTimeout(()=>burst.remove(),1700);
+    });
+  };
+  const faces=['😄','😂','😊','🤣','😁','😆','😜','🙂'];
+  const addSmiles=()=>{
+    for(let i=0;i<4;i++){
+      const smile=document.createElement('span');
+      smile.className='kayinca-smile';
+      smile.textContent=faces[Math.floor(Math.random()*faces.length)];
+      smile.style.left=(4+Math.random()*92)+'%';
+      smile.style.setProperty('--smile-start',(68+Math.random()*42)+'%');
+      smile.style.setProperty('--smile-drift',(Math.random()*180-90)+'px');
+      smile.style.setProperty('--smile-duration',(3.6+Math.random()*1.8)+'s');
+      smile.style.setProperty('--smile-delay',(Math.random()*.3)+'s');
+      layer.appendChild(smile);
+    }
+  };
+  addConfetti();launchFireworks();
+  window.setTimeout(()=>{if(!finished)launchFireworks()},delay(1250));
+  window.setTimeout(()=>{if(!finished){intro.classList.add('reveal-deal');addConfetti(46)}},delay(1900));
+  window.setTimeout(()=>{
+    if(finished)return;
+    intro.classList.add('reveal-smiles');addSmiles();
+    if(!reduced)smileTimer=window.setInterval(addSmiles,650);
+  },delay(3300));
+  window.setTimeout(()=>{
+    if(finished)return;
+    document.getElementById('kayincaPhoto')?.setAttribute('aria-hidden','false');
+    intro.classList.add('reveal-photo');addConfetti(42);launchFireworks();addSmiles();
+  },delay(5600));
+  window.setTimeout(()=>{
+    if(finished)return;
+    document.getElementById('kayincaShop')?.setAttribute('aria-hidden','false');
+    intro.classList.add('reveal-cta');addSmiles();
+  },delay(7600));
+  const finish=()=>{
+    if(finished)return;finished=true;
+    if(smileTimer)clearInterval(smileTimer);
+    intro.classList.add('is-leaving');
+    window.setTimeout(()=>intro.remove(),500);
+  };
+  document.getElementById('kayincaSkip')?.addEventListener('click',finish);
+  window.setTimeout(finish,reduced?7800:12800);
+})();
   const intro=document.getElementById('kayincaIntro');
   if(!intro||!document.documentElement.classList.contains('kayinca-intro-first'))return;
   const layer=intro.querySelector('.kayinca-confetti');

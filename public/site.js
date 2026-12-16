@@ -68,7 +68,7 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
       piece.style.setProperty('--confetti-drift',(Math.random()*250-125)+'px');
       piece.style.setProperty('--confetti-spin',(360+Math.random()*1440)+'deg');
       piece.style.setProperty('--fall-duration',(reduced?2.2:4.3+Math.random()*1.8)+'s');
-      piece.style.setProperty('--fall-delay',(Math.random()*(reduced?.4:1.5))+'s');
+      piece.style.setProperty('--fall-delay',(Math.random()*(reduced ? .4 : 1.5))+'s');
       layer.appendChild(piece);
     }
   };
@@ -123,29 +123,4 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
   };
   document.getElementById('kayincaSkip')?.addEventListener('click',finish);
   window.setTimeout(finish,reduced?7800:12800);
-})();
-  const intro=document.getElementById('kayincaIntro');
-  if(!intro||!document.documentElement.classList.contains('kayinca-intro-first'))return;
-  const layer=intro.querySelector('.kayinca-confetti');
-  const colors=['#a86459','#d5a98c','#e9c46a','#6d8c78','#c9a8a0','#f1d9b5','#f2b84b','#df6b62'];
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  for(let i=0;i<64;i++){
-    const piece=document.createElement('span');
-    piece.className='kayinca-confetti-piece';
-    piece.style.left=(Math.random()*100)+'%';
-    piece.style.setProperty('--confetti-color',colors[Math.floor(Math.random()*colors.length)]);
-    piece.style.setProperty('--confetti-drift',(Math.random()*220-110)+'px');
-    piece.style.setProperty('--confetti-spin',(360+Math.random()*1080)+'deg');
-    piece.style.setProperty('--fall-duration',(reduced?.5:1.45+Math.random()*.25)+'s');
-    piece.style.setProperty('--fall-delay',(Math.random()*(reduced?.02:.1))+'s');
-    layer.appendChild(piece);
-  }
-  let finished=false;
-  const finish=()=>{
-    if(finished)return;
-    finished=true;
-    intro.classList.add('is-leaving');
-    window.setTimeout(()=>intro.remove(),280);
-  };
-  window.setTimeout(finish,reduced?750:1850);
 })();

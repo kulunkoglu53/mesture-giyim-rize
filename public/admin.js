@@ -1,3 +1,4 @@
+(()=>{
 const $=s=>document.querySelector(s);const api=async(path,method='GET',body)=>{const opts={method,credentials:'same-origin',headers:{}};if(body instanceof FormData)opts.body=body;else if(body){opts.headers['content-type']='application/json';opts.body=JSON.stringify(body)}const r=await fetch(path,opts);const data=await r.json().catch(()=>({error:'Sunucu yanıtı okunamadı.'}));if(!r.ok)throw Error(data.error||'İşlem tamamlanamadı.');return data};
 let content=null,messages=[];const status=t=>$('#saveStatus').textContent=t;const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function start(){try{const state=await api('/api/admin/status');$('#setupForm').hidden=state.adminExists;$('#loginForm').hidden=!state.adminExists;try{await loadDashboard()}catch{}}catch(e){$('#loginError').textContent='Sunucu şu an yanıt vermiyor.'}}
@@ -33,3 +34,5 @@ function renderMessages(){const host=$('#messageEditor');$('#messageCount').text
 document.querySelectorAll('.admin-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.admin-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.admin-panel').forEach(x=>x.classList.toggle('active',x.id===`tab-${b.dataset.tab}`))});
 setPageBlocks([]);\n$('#logout').onclick=async()=>{await api('/api/admin/logout','POST',{});location.reload()};
 start();
+
+})();

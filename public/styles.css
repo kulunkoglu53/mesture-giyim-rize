@@ -276,3 +276,24 @@ body.editorial-home{background:#f6f2eb;color:#2c241f}
 
 /* In Arabic, align the language menu to the toggle's right edge so it opens inward. */
 .locale-ar .language-options{right:0;left:auto;direction:rtl;text-align:right;max-width:calc(100vw - 24px)}
+
+
+/* One-time playful grand-opening splash for the first visit on this browser. */
+.kayinca-intro{display:none;position:fixed;inset:0;z-index:10000;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#f4e9df 72%,#ead8cc 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+html.kayinca-intro-first .kayinca-intro{display:grid}
+html.kayinca-intro-seen .kayinca-intro{display:none!important}
+.kayinca-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.kayinca-card{position:relative;z-index:2;width:min(100%,560px);padding:clamp(32px,8vw,64px) clamp(24px,7vw,58px);border:1px solid rgba(118,77,60,.18);background:rgba(255,253,248,.94);box-shadow:0 28px 90px rgba(55,35,27,.16);text-align:center;animation:kayinca-card-in .65s cubic-bezier(.2,.8,.2,1) both}
+.kayinca-brand{display:block;margin-bottom:26px;color:#675247;font-size:11px;font-weight:700;letter-spacing:.22em}
+.kayinca-kicker{margin:0 0 12px;color:#9d665c;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.kayinca-card h1{margin:0;color:#30231f;font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,10vw,68px);font-weight:600;line-height:1.08}
+.kayinca-greeting{margin:20px 0 24px;color:#9d665c;font-family:"Playfair Display",Georgia,serif;font-size:clamp(23px,6vw,32px);font-style:italic}
+.kayinca-skip{border:0;border-bottom:1px solid #9d665c;padding:5px 2px;background:transparent;color:#59463e;font:600 13px "DM Sans",sans-serif;cursor:pointer}
+.kayinca-confetti{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.kayinca-confetti-piece{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;background:var(--confetti-color);opacity:.9;animation:kayinca-fall var(--fall-duration,2.4s) linear var(--fall-delay,0s) forwards}
+.kayinca-confetti-piece:nth-child(3n){width:7px;height:7px;border-radius:50%}
+.kayinca-confetti-piece:nth-child(3n + 1){width:6px;height:20px}
+@keyframes kayinca-fall{to{transform:translate3d(var(--confetti-drift,0px),110vh,0) rotate(var(--confetti-spin,720deg));opacity:.6}}
+@keyframes kayinca-card-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.kayinca-card{padding:38px 24px}.kayinca-brand{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.kayinca-card{animation:none}.kayinca-intro{transition:opacity .2s ease,visibility .2s ease}.kayinca-confetti-piece{animation-duration:.45s!important;animation-delay:0s!important}}

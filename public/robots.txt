@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /yonetim.html
+Sitemap: https://mesture-giyim-rize.kulunkoglu.chatgpt.site/sitemap.xml

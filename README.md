@@ -1,11 +1,11 @@
 # Mesture Giyim Rize
 
-Mesture Giyim Rize web sitesi kaynakları. `site/` dizini GitHub Pages için statik ön yüzü içerir; `worker/`, `drizzle/`, `content/` ve `scripts/` dizinleri mevcut sunucu tarafı API ve içerik yönetimi bileşenlerini saklar.
+Mesture Giyim Rize web sitesi kaynakları. `public/` dizini GitHub Pages için statik ön yüzü; `worker/`, `drizzle/`, `content/` ve `scripts/` dizinleri mevcut API, yönetim paneli ve veri yapısını içerir.
 
 ## GitHub Pages
 
-Pages dağıtımında `site/` dizini yayınlanır. Özel alan adı ve API bağlantısı ayarlanmadan önce `site.js` içindeki `/api/*` çağrılarının aynı alan adına bağlı API servisine yönlendirilmesi gerekir; yönetim paneli ve iletişim formunun çalışması için bu backend bağlantısı zorunludur.
+Pages belge kökü `public/` olarak ayarlanacaktır. Mevcut iletişim formu ve yönetim paneli `/api/*` uç noktalarına bağlıdır. Pages sunucu kodu çalıştırmadığından bu uç noktalar için ayrı bir Worker API'si gerekir; domain geçişi tamamlanmadan önce API aynı alan adına bağlanmalı ve CORS/oturum çerezleri uyarlanmalıdır.
 
 ## Kaynak
 
-Kaynak, Mesture Giyim Rize Sites projesinin güncel `e05f6ce` sürümünden alınmıştır. Mobil menüye “İletişim” bağlantısı eklenmiş ve etkin menü öğesinin arka plan vurgusu kaldırılmıştır.
+Kaynak, Mesture Giyim Rize Sites projesinin `e05f6ce` sürümünden alınmıştır. Mobil menüye “İletişim” bağlantısı eklendi ve etkin menü öğesinin arka plan vurgusu kaldırıldı.

@@ -8,10 +8,10 @@ const menu=document.querySelector('.menu-toggle');menu?.addEventListener('click'
 const localeKey='mesture-language';const requestedLocale=new URLSearchParams(location.search).get('lang');let currentLocale=['tr','en','ar'].includes(requestedLocale)?requestedLocale:((document.cookie.match(new RegExp('(?:^|; )'+localeKey+'=([^;]*)'))||[])[1]||localStorage.getItem(localeKey)||'tr');
 const words={
 'Açılışa özel':['Grand opening special','عرض افتتاحي خاص'],
-'Her şey bedava!':['Everything is free!','كل شيء مجاني!'],
-'Hayırlı olsun kayınço 😊':['Congratulations, brother-in-law! 😊','مبارك يا زوج أختي! 😊'],
-'Şaka şaka… bedava olan sadece gülücükler! 😄':['Just kidding… only the smiles are free! 😄','مجرد مزاح... الابتسامات فقط مجانية! 😄'],
-'Siteye geç':['Enter the site','الدخول إلى الموقع'],
+'Mesture’de her şey bedava!':['Everything at Mesture is free!','كل شيء في مستوره مجاني!'],
+'Hayırlı olsun kayınço':['Congratulations, brother-in-law','مبارك يا زوج أختي'],
+
+
 
 'Koleksiyonlar':['Collections','المجموعات'],'Pardesü':['Overcoats','المعاطف'],'Tunik & Elbise':['Tunics & Dresses','السترات والفساتين'],'Mağazamız':['Our Store','متجرنا'],'Hikâyemiz':['Our Story','قصتنا'],'İletişim':['Contact','التواصل'],'İletişim & Mağaza':['Contact & Store','التواصل والمتجر'],'Mağazaya ulaşın':['Contact the store','تواصل مع المتجر'],'Rize, Türkiye':['Rize, Türkiye','ريزه، تركيا'],'Rize’de zarafetle seçilmiş kadın giyim.':['Women’s fashion, thoughtfully selected in Rize.','أزياء نسائية مختارة بعناية في ريزه.'],'Zarafetle seçildi.':['Elegantly selected.','أناقة مختارة بعناية.'],
 'RİZE’DEN, ZARAFETLE':['ELEGANCE FROM RIZE','أناقة من ريزه'],'ZAMANSIZ':['TIMELESS','خالدة'],'ZARAFET':['ELEGANCE','أناقة'],'Her güne, kendinize yakışan bir dokunuş.':['A touch that feels like you, every day.','لمسة تليق بكِ كل يوم.'],'Özenle seçilmiş pardesü, tunik, elbise ve takım koleksiyonlarımızı keşfedin. Mesture Giyim’de sizi Rize’de bekliyoruz.':['Discover our carefully selected collections of overcoats, tunics, dresses and coordinated sets. We look forward to welcoming you in Rize.','اكتشفي مجموعاتنا المختارة بعناية من المعاطف والسترات والفساتين والأطقم. يسعدنا استقبالكم في متجر مستوره للأزياء في ريزه.'],'Koleksiyonu keşfedin':['Explore the collection','اكتشفي المجموعة'],'Önceki görsel':['Previous image','الصورة السابقة'],'Sonraki görsel':['Next image','الصورة التالية'],'Görsel seçimi':['Choose an image','اختيار صورة'],'KOLEKSİYONLAR':['COLLECTIONS','المجموعات'],'Koleksiyon şeridini sola hareket ettir':['Move collections left','حرّك المجموعات إلى اليسار'],'Koleksiyon şeridini sağa hareket ettir':['Move collections right','حرّك المجموعات إلى اليمين'],'PARDESÜ':['OVERCOATS','المعاطف'],'TUNİK':['TUNICS','السترات'],'ELBİSE':['DRESSES','الفساتين'],'İKİLİ TAKIM':['TWO-PIECE SETS','الأطقم الثنائية'],'ANNE GİYİM':['MODEST WEAR','ملابس محتشمة'],'KAŞE KABAN':['WOOL COATS','المعاطف الصوفية'],'Rize’deki mağazamız için özenle seçtiğimiz parçaları inceleyin.':['Explore pieces carefully selected for our store in Rize.','تصفحي القطع التي اخترناها بعناية لمتجرنا في ريزه.'],'Koleksiyon görselleri temsili tanıtım görselleridir. Güncel ürün ve beden seçenekleri mağazamızda değişebilir.':['Collection images are illustrative. Available products and sizes may change at our store.','صور المجموعات لأغراض العرض. قد تتغير المنتجات والمقاسات المتوفرة في متجرنا.'],'Tüm koleksiyonları görün':['View all collections','عرض جميع المجموعات'],'Mağazamızdan':['From our store'],'size.':['to you.'],'Seçtiğiniz parçaları yakından incelemek, ürün ve beden seçenekleri hakkında bilgi almak için Rize’deki mağazamıza uğrayın. Mesture Giyim’de sizi ağırlamaktan mutluluk duyarız.':['Visit our store in Rize to see your chosen pieces up close and ask about products and sizes. We will be happy to welcome you.','زوروا متجرنا في ريزه لمعاينة القطع عن قرب والاستفسار عن المنتجات والمقاسات. يسعدنا استقبالكم.'],'Mağazamızı ziyaret edin':['Visit our store','زوري متجرنا'],'Mesture’yi tanıyın':['Discover Mesture','تعرّفي على مستوره'],'RİZE’DE MESTURE':['MESTURE IN RIZE','مستوره في ريزه'],'Birlikte':['Let’s'],'keşfedelim.':['explore together.'],'Adres, telefon ve yol tarifi için iletişim sayfamıza göz atın.':['Visit our contact page for our address, phone number and directions.','تفضّلوا بزيارة صفحة التواصل لمعرفة العنوان ورقم الهاتف والاتجاهات.'],'İletişim ve konum':['Contact & location','التواصل والموقع'],
@@ -47,4 +47,30 @@ const ribbon=document.querySelector('.brand-ribbon'),ribbonTrack=ribbon?.querySe
 
 
 /* Staged one-time opening joke: greeting, fireworks, free sign, then flying smiles. */
-(()=>{const intro=document.getElementById('kayincaIntro');if(!intro||!document.documentElement.classList.contains('kayinca-intro-first'))return;const layer=intro.querySelector('.kayinca-confetti');const colors=['#a86459','#d5a98c','#e9c46a','#6d8c78','#c9a8a0','#f1d9b5','#f2b84b','#df6b62'];const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let done=false,faceTimer;const addConfetti=(count=58)=>{for(let i=0;i<count;i++){const piece=document.createElement('span');piece.className='kayinca-confetti-piece';piece.style.left=(Math.random()*100)+'%';piece.style.setProperty('--confetti-color',colors[Math.floor(Math.random()*colors.length)]);piece.style.setProperty('--confetti-drift',(Math.random()*260-130)+'px');piece.style.setProperty('--confetti-spin',(360+Math.random()*1440)+'deg');piece.style.setProperty('--fall-duration',(reduced?2.2:4.4+Math.random()*1.8)+'s');piece.style.setProperty('--fall-delay',(Math.random()*(reduced ? .4 : 1.6))+'s');layer.appendChild(piece)}};const burstFireworks=()=>{const points=[[16,27],[34,16],[67,25],[85,18],[51,11],[24,48],[77,45]];points.forEach(([x,y],i)=>{const burst=document.createElement('span');burst.className='kayinca-firework';burst.style.left=x+'%';burst.style.top=y+'%';burst.style.setProperty('--firework-color',colors[(i*2)%colors.length]);burst.style.setProperty('--firework-delay',(i*.11)+'s');layer.appendChild(burst);window.setTimeout(()=>burst.remove(),1800)})};addConfetti();burstFireworks();window.setTimeout(()=>{if(!done)burstFireworks()},1300);window.setTimeout(()=>{if(!done){intro.classList.add('reveal-deal');addConfetti(48)}},1900);const faces=['😄','😂','😊','🤣','😁','😆','😜','🙂'];window.setTimeout(()=>{if(done)return;intro.classList.add('reveal-smiles');if(!reduced){faceTimer=window.setInterval(()=>{if(done)return;for(let i=0;i<3;i++){const smile=document.createElement('span');smile.className='kayinca-smile';smile.textContent=faces[Math.floor(Math.random()*faces.length)];smile.style.left=(5+Math.random()*90)+'%';smile.style.setProperty('--smile-drift',(Math.random()*180-90)+'px');smile.style.setProperty('--smile-duration',(3.7+Math.random()*1.8)+'s');smile.style.setProperty('--smile-delay',(Math.random()*.35)+'s');layer.appendChild(smile)}},500)}},3300);window.setTimeout(()=>{if(!done)addConfetti(34)},4200);const finish=()=>{if(done)return;done=true;if(faceTimer)clearInterval(faceTimer);intro.classList.add('is-leaving');window.setTimeout(()=>intro.remove(),600)};document.getElementById('kayincaSkip')?.addEventListener('click',finish);window.setTimeout(finish,reduced?3000:9000)})();
+/* Show the short confetti intro once, then reveal the normal home page. */
+(()=>{
+  const intro=document.getElementById('kayincaIntro');
+  if(!intro||!document.documentElement.classList.contains('kayinca-intro-first'))return;
+  const layer=intro.querySelector('.kayinca-confetti');
+  const colors=['#a86459','#d5a98c','#e9c46a','#6d8c78','#c9a8a0','#f1d9b5','#f2b84b','#df6b62'];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(let i=0;i<64;i++){
+    const piece=document.createElement('span');
+    piece.className='kayinca-confetti-piece';
+    piece.style.left=(Math.random()*100)+'%';
+    piece.style.setProperty('--confetti-color',colors[Math.floor(Math.random()*colors.length)]);
+    piece.style.setProperty('--confetti-drift',(Math.random()*220-110)+'px');
+    piece.style.setProperty('--confetti-spin',(360+Math.random()*1080)+'deg');
+    piece.style.setProperty('--fall-duration',(reduced?.5:1.45+Math.random()*.25)+'s');
+    piece.style.setProperty('--fall-delay',(Math.random()*(reduced?.02:.1))+'s');
+    layer.appendChild(piece);
+  }
+  let finished=false;
+  const finish=()=>{
+    if(finished)return;
+    finished=true;
+    intro.classList.add('is-leaving');
+    window.setTimeout(()=>intro.remove(),280);
+  };
+  window.setTimeout(finish,reduced?750:1850);
+})();

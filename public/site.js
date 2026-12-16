@@ -7,10 +7,10 @@ document.querySelector('#siteHeader').innerHTML=header;document.querySelector('#
 const menu=document.querySelector('.menu-toggle');menu?.addEventListener('click',()=>{const nav=document.querySelector('.main-nav'),open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?tr('Menüyü aç'):tr('Menüyü kapat'));nav.classList.toggle('menu-open',!open)});
 const localeKey='mesture-language';const requestedLocale=new URLSearchParams(location.search).get('lang');let currentLocale=['tr','en','ar'].includes(requestedLocale)?requestedLocale:((document.cookie.match(new RegExp('(?:^|; )'+localeKey+'=([^;]*)'))||[])[1]||localStorage.getItem(localeKey)||'tr');
 const words={
-'Açılışa özel':['Grand opening special','عرض افتتاحي خاص'],
+'Kayınço’dan tarihi adaylık açıklaması':['A historic candidacy announcement from brother-in-law','إعلان ترشح تاريخي من زوج الأخت'],
 'Her şey bedava!':['Everything is free!','كل شيء مجاني!'],
-'Hayırlı olsun kayınço 😊':['Congratulations, brother-in-law! 😊','مبارك يا زوج أختي! 😊'],
-'Kasayı kilitle kayınço… bedava olan sadece gülücükler! 😄':['Lock the cash register, brother-in-law… only the smiles are free! 😄','أغلق صندوق المال يا زوج أختي... الابتسامات فقط مجانية! 😄'],
+'Hayırlı olsun Kayınço, başkanlık hayırlı olsun! 😊':['Congratulations, Mr. President—may your reign be prosperous! 😊','مبارك يا سيادة الرئيس، نتمنى لك ولاية موفقة! 😊'],
+'İlk icraat: kasayı kilitlemek. Vaat: her şey bedava. Gerçekleşen: sadece gülücükler! 😄':['First move: lock the cash register. Promise: everything is free. What came true: only the smiles! 😄','أول قرار: إغلاق صندوق المال. الوعد: كل شيء مجاني. ما تحقق فقط: الابتسامات! 😄'],
 'Siteye geç':['Enter the site','الدخول إلى الموقع'],
 
 'Koleksiyonlar':['Collections','المجموعات'],'Pardesü':['Overcoats','المعاطف'],'Tunik & Elbise':['Tunics & Dresses','السترات والفساتين'],'Mağazamız':['Our Store','متجرنا'],'Hikâyemiz':['Our Story','قصتنا'],'İletişim':['Contact','التواصل'],'İletişim & Mağaza':['Contact & Store','التواصل والمتجر'],'Mağazaya ulaşın':['Contact the store','تواصل مع المتجر'],'Rize, Türkiye':['Rize, Türkiye','ريزه، تركيا'],'Rize’de zarafetle seçilmiş kadın giyim.':['Women’s fashion, thoughtfully selected in Rize.','أزياء نسائية مختارة بعناية في ريزه.'],'Zarafetle seçildi.':['Elegantly selected.','أناقة مختارة بعناية.'],

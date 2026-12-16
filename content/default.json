@@ -15,7 +15,17 @@
       "description": "Zarif dış giyim seçenekleri.",
       "image": "/assets/pardesu.webp",
       "seoTitle": "Pardesü | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim pardesü koleksiyonunda zarif dış giyim seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim pardesü koleksiyonunda zarif dış giyim seçeneklerini keşfedin.",
+      "seoKeywords": "Pardesü Rize, Rize Mesture Giyim pardesü"
+    },
+    {
+      "name": "Ferace",
+      "slug": "ferace",
+      "description": "Zarif ve rahat ferace seçenekleri.",
+      "image": "/assets/pardesu.webp",
+      "seoTitle": "Ferace | Mesture Giyim Rize",
+      "seoDescription": "Rize Mesture Giyim ferace koleksiyonunda zarif ve rahat seçenekleri keşfedin.",
+      "seoKeywords": "Rize ferace, ferace mağazası Rize, tesettür ferace"
     },
     {
       "name": "Tunik Çeşitleri",
@@ -23,7 +33,8 @@
       "description": "Günlük stile eşlik eden rahat parçalar.",
       "image": "/assets/tunik.webp",
       "seoTitle": "Tunik Çeşitleri | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim tunik koleksiyonunda günlük stile eşlik eden rahat parçaları keşfedin."
+      "seoDescription": "Rize Mesture Giyim tunik koleksiyonunda günlük stile eşlik eden rahat parçaları keşfedin.",
+      "seoKeywords": "Tunik Çeşitleri Rize, Rize Mesture Giyim tunik çeşitleri"
     },
     {
       "name": "Elbiseler",
@@ -31,7 +42,8 @@
       "description": "Günlük ve özel günler için seçenekler.",
       "image": "/assets/elbise.webp",
       "seoTitle": "Elbiseler | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim elbise koleksiyonunda günlük ve özel günlere uygun seçenekleri keşfedin."
+      "seoDescription": "Rize Mesture Giyim elbise koleksiyonunda günlük ve özel günlere uygun seçenekleri keşfedin.",
+      "seoKeywords": "Elbiseler Rize, Rize Mesture Giyim elbiseler"
     },
     {
       "name": "İkili Takımlar",
@@ -39,7 +51,8 @@
       "description": "Uyumlu parçalarla kolay kombinler.",
       "image": "/assets/ikili-takim.webp",
       "seoTitle": "İkili Takımlar | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim ikili takım koleksiyonunda uyumlu parçaları keşfedin."
+      "seoDescription": "Rize Mesture Giyim ikili takım koleksiyonunda uyumlu parçaları keşfedin.",
+      "seoKeywords": "İkili Takımlar Rize, Rize Mesture Giyim ikili takımlar"
     },
     {
       "name": "Pantolonlu Takımlar",
@@ -47,7 +60,8 @@
       "description": "Şıklık ve rahatlığı bir araya getiren takımlar.",
       "image": "/assets/pantolonlu-takim.webp",
       "seoTitle": "Pantolonlu Takımlar | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim pantolonlu takım koleksiyonunda şık ve rahat kombinleri keşfedin."
+      "seoDescription": "Rize Mesture Giyim pantolonlu takım koleksiyonunda şık ve rahat kombinleri keşfedin.",
+      "seoKeywords": "Pantolonlu Takımlar Rize, Rize Mesture Giyim pantolonlu takımlar"
     },
     {
       "name": "Anne Giyim",
@@ -55,7 +69,8 @@
       "description": "Rahat ve zarif stil seçenekleri.",
       "image": "/assets/anne-giyim.webp",
       "seoTitle": "Anne Giyim | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim anne giyim koleksiyonunda rahat ve zarif stil seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim anne giyim koleksiyonunda rahat ve zarif stil seçeneklerini keşfedin.",
+      "seoKeywords": "Anne Giyim Rize, Rize Mesture Giyim anne giyim"
     },
     {
       "name": "Etek & Pantolon",
@@ -63,7 +78,8 @@
       "description": "Gardırobun tamamlayıcı parçaları.",
       "image": "/assets/etek-pantolon.webp",
       "seoTitle": "Etek & Pantolon | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim etek ve pantolon koleksiyonunu keşfedin."
+      "seoDescription": "Rize Mesture Giyim etek ve pantolon koleksiyonunu keşfedin.",
+      "seoKeywords": "Etek & Pantolon Rize, Rize Mesture Giyim etek & pantolon"
     },
     {
       "name": "Kaşe Kaban",
@@ -71,7 +87,8 @@
       "description": "Soğuk günlere uygun dış giyim.",
       "image": "/assets/kase-kaban.webp",
       "seoTitle": "Kaşe Kaban | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim kaşe kaban koleksiyonunda soğuk günlere uygun dış giyim seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim kaşe kaban koleksiyonunda soğuk günlere uygun dış giyim seçeneklerini keşfedin.",
+      "seoKeywords": "Kaşe Kaban Rize, Rize Mesture Giyim kaşe kaban"
     }
   ],
   "products": [
@@ -82,7 +99,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/pardesu.webp",
       "seoTitle": "Pardesü Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim pardesü koleksiyonunda zarif dış giyim seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim pardesü koleksiyonunda zarif dış giyim seçeneklerini keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-tunik-cesitleri",
@@ -91,7 +109,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/tunik.webp",
       "seoTitle": "Tunik Çeşitleri Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim tunik koleksiyonunda günlük stile eşlik eden rahat parçaları keşfedin."
+      "seoDescription": "Rize Mesture Giyim tunik koleksiyonunda günlük stile eşlik eden rahat parçaları keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-elbise",
@@ -100,7 +119,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/elbise.webp",
       "seoTitle": "Elbiseler Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim elbise koleksiyonunda günlük ve özel günlere uygun seçenekleri keşfedin."
+      "seoDescription": "Rize Mesture Giyim elbise koleksiyonunda günlük ve özel günlere uygun seçenekleri keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-ikili-takim",
@@ -109,7 +129,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/ikili-takim.webp",
       "seoTitle": "İkili Takımlar Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim ikili takım koleksiyonunda uyumlu parçaları keşfedin."
+      "seoDescription": "Rize Mesture Giyim ikili takım koleksiyonunda uyumlu parçaları keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-pantolonlu-takim",
@@ -118,7 +139,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/pantolonlu-takim.webp",
       "seoTitle": "Pantolonlu Takımlar Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim pantolonlu takım koleksiyonunda şık ve rahat kombinleri keşfedin."
+      "seoDescription": "Rize Mesture Giyim pantolonlu takım koleksiyonunda şık ve rahat kombinleri keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-anne-giyim",
@@ -127,7 +149,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/anne-giyim.webp",
       "seoTitle": "Anne Giyim Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim anne giyim koleksiyonunda rahat ve zarif stil seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim anne giyim koleksiyonunda rahat ve zarif stil seçeneklerini keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-etek-pantolon",
@@ -136,7 +159,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/etek-pantolon.webp",
       "seoTitle": "Etek & Pantolon Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim etek ve pantolon koleksiyonunu keşfedin."
+      "seoDescription": "Rize Mesture Giyim etek ve pantolon koleksiyonunu keşfedin.",
+      "seoKeywords": ""
     },
     {
       "id": "sample-kase-kaban",
@@ -145,7 +169,8 @@
       "description": "Koleksiyon tarzını tanıtmak için hazırlanmış temsili görünüm. Güncel ürün ve stok bilgisi mağazamızdan alınabilir.",
       "image": "/assets/kase-kaban.webp",
       "seoTitle": "Kaşe Kaban Koleksiyonu | Mesture Giyim Rize",
-      "seoDescription": "Rize Mesture Giyim kaşe kaban koleksiyonunda soğuk günlere uygun dış giyim seçeneklerini keşfedin."
+      "seoDescription": "Rize Mesture Giyim kaşe kaban koleksiyonunda soğuk günlere uygun dış giyim seçeneklerini keşfedin.",
+      "seoKeywords": ""
     }
   ],
   "pages": [
@@ -156,7 +181,10 @@
       "image": "/assets/mesture-storefront.webp",
       "seoTitle": "Mesture Giyim Blog | Rize Kadın Giyim ve Stil Notları",
       "seoDescription": "Mesture Giyim Rize’den tesettür giyim, kadın giyim koleksiyonları ve stil üzerine yazılar.",
-      "inMenu": false
+      "inMenu": false,
+      "menuOrder": 50,
+      "blocks": [],
+      "seoKeywords": ""
     }
   ],
   "heroSlides": [
@@ -178,5 +206,7 @@
       "eyebrow": "MAĞAZAMIZ",
       "alt": "Rize Mesture Giyim mağazasının dış cephesi"
     }
-  ]
+  ],
+  "seoKeywords": "Rize Mesture Giyim, Rize tesettür giyim, Rize kadın giyim, Rize ferace mağazası, Rize pardesü",
+  "seoOgImage": "/assets/mesture-storefront.webp"
 }

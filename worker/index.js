@@ -106,13 +106,16 @@ async function createSession(userId,email,env){
 }
 
 function escHTML(value=""){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
-function applySEO(html,title,description,canonical){
-  const t=escHTML(title),d=escHTML(description),c=escHTML(canonical);
+function applySEO(html,title,description,canonical,keywords="",image=""){
+  const t=escHTML(title),d=escHTML(description),c=escHTML(canonical),k=escHTML(keywords),im=escHTML(image);
   html=html.replace(/<title>[\s\S]*?<\/title>/i,`<title>${t}</title>`);
   html=html.replace(/<meta name="description" content="[^"]*">/i,`<meta name="description" content="${d}">`);
   html=html.replace(/<link rel="canonical" href="[^"]*">/i,`<link rel="canonical" href="${c}">`);
   html=html.replace(/<meta property="og:title" content="[^"]*">/i,`<meta property="og:title" content="${t}">`);
   html=html.replace(/<meta property="og:description" content="[^"]*">/i,`<meta property="og:description" content="${d}">`);
+  const keywordTag=`<meta name="keywords" content="${k}">`;
+  if(/<meta name="keywords" content="[^"]*">/i.test(html))html=html.replace(/<meta name="keywords" content="[^"]*">/i,keywordTag);else html=html.replace("</head>",keywordTag+"</head>");
+  if(im)html=html.replace(/<meta property="og:image" content="[^"]*">/i,`<meta property="og:image" content="${im}">`);
   return html;
 }
 function xml(value){return String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&apos;")}
@@ -129,18 +132,18 @@ export default {
         return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map(p=>`<url><loc>${xml(base+p)}</loc></url>`).join("")}</urlset>`,{headers:{"content-type":"application/xml; charset=utf-8","cache-control":"public, max-age=300"}});
       }
       let path=decodeURIComponent(url.pathname),title=content.seoTitle||"Mesture Giyim Rize",description=content.seoDescription||"Rize Mesture Giyim koleksiyonları.",canonical=url.origin+path;
-      let category=null,page=null;
+      let category=null,page=null,seoKeywords=content.seoKeywords||'',seoImage=content.seoOgImage||'';
       if(path.startsWith("/sayfa/")){
-        const slug=path.split("/").filter(Boolean).pop();page=(content.pages||[]).find(p=>p.slug===slug);if(!page)return text("Sayfa bulunamadı",404);path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;
+        const slug=path.split("/").filter(Boolean).pop();page=(content.pages||[]).find(p=>p.slug===slug);if(!page)return text("Sayfa bulunamadı",404);path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;seoKeywords=page.seoKeywords||seoKeywords;seoImage=page.image||seoImage;
       } else if(path!=="/"&&!path.includes(".")){
-        const slug=path.replace(/^\//,"");page=(content.pages||[]).find(p=>p.slug===slug);if(page){path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;}else return text("Not found",404);
+        const slug=path.replace(/^\//,"");page=(content.pages||[]).find(p=>p.slug===slug);if(page){path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;seoKeywords=page.seoKeywords||seoKeywords;seoImage=page.image||seoImage;}else return text("Not found",404);
       } else if(path.endsWith(".html")&&!["/index.html","/koleksiyon.html","/biz-kimiz.html","/iletisim.html","/yonetim.html","/sayfa.html"].includes(path)){
         const slug=path.slice(1,-5);category=(content.categories||[]).find(c=>c.slug===slug)||null;
-        if(category){title=category.seoTitle||`${category.name} | Mesture Giyim Rize`;description=category.seoDescription||category.description;if(!embeddedFiles[path])path="/kategori.html";}else return text("Sayfa bulunamadı",404);
+        if(category){title=category.seoTitle||`${category.name} | Mesture Giyim Rize`;description=category.seoDescription||category.description;seoKeywords=category.seoKeywords||seoKeywords;seoImage=category.image||seoImage;if(!embeddedFiles[path])path="/kategori.html";}else return text("Sayfa bulunamadı",404);
       }
       if(path==="/"||path==="/index.html"){title=content.seoTitle||title;description=content.seoDescription||description;path="/index.html"}
       const file=embeddedFiles[path];if(!file)return text("Not found",404);
-      let bytes=b64bytes(file.data);if(file.type.startsWith("text/html")){let html=new TextDecoder().decode(bytes);if(path!=="/yonetim.html")html=applySEO(html,title,description,canonical);bytes=new TextEncoder().encode(html)}
+      let bytes=b64bytes(file.data);if(file.type.startsWith("text/html")){let html=new TextDecoder().decode(bytes);if(path!=="/yonetim.html")html=applySEO(html,title,description,canonical,seoKeywords,seoImage);bytes=new TextEncoder().encode(html)}
       const headers={"content-type":file.type,"cache-control":file.type.startsWith("image/")?"public, max-age=31536000, immutable":"public, max-age=60","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","x-frame-options":"SAMEORIGIN"};
       return new Response(request.method==="HEAD"?null:bytes,{headers});
     } catch(error) { return json({error:"İstek işlenirken bir hata oluştu."},500); }

@@ -279,78 +279,40 @@ body.editorial-home{background:#f6f2eb;color:#2c241f}
 
 
 /* One-time playful grand-opening splash for the first visit on this browser. */
-.kayinca-intro{display:none;position:fixed;inset:0;z-index:10000;place-items:center;overflow:hidden;padding:24px;background:radial-gradient(ellipse at 50% 42%,#fffdf8 0%,#f4e9df 72%,#ead8cc 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
-html.kayinca-intro-first .kayinca-intro{display:grid}
-html.kayinca-intro-seen .kayinca-intro{display:none!important}
-.kayinca-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-.kayinca-card{position:relative;z-index:2;width:min(100%,560px);padding:clamp(32px,8vw,64px) clamp(24px,7vw,58px);border:1px solid rgba(118,77,60,.18);background:rgba(255,253,248,.94);box-shadow:0 28px 90px rgba(55,35,27,.16);text-align:center;animation:kayinca-card-in .65s cubic-bezier(.2,.8,.2,1) both}
-.kayinca-brand{display:block;margin-bottom:26px;color:#675247;font-size:11px;font-weight:700;letter-spacing:.22em}
-.kayinca-kicker{margin:0 0 12px;color:#9d665c;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.kayinca-card h1{margin:0;color:#30231f;font-family:"Playfair Display",Georgia,serif;font-size:clamp(42px,10vw,68px);font-weight:600;line-height:1.08}
-.kayinca-greeting{margin:20px 0 24px;color:#9d665c;font-family:"Playfair Display",Georgia,serif;font-size:clamp(23px,6vw,32px);font-style:italic}
-.kayinca-skip{border:0;border-bottom:1px solid #9d665c;padding:5px 2px;background:transparent;color:#59463e;font:600 13px "DM Sans",sans-serif;cursor:pointer}
-.kayinca-confetti{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
-.kayinca-confetti-piece{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;background:var(--confetti-color);opacity:.9;animation:kayinca-fall var(--fall-duration,2.4s) linear var(--fall-delay,0s) forwards}
-.kayinca-confetti-piece:nth-child(3n){width:7px;height:7px;border-radius:50%}
-.kayinca-confetti-piece:nth-child(3n + 1){width:6px;height:20px}
-@keyframes kayinca-fall{to{transform:translate3d(var(--confetti-drift,0px),110vh,0) rotate(var(--confetti-spin,720deg));opacity:.6}}
-@keyframes kayinca-card-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:600px){.kayinca-card{padding:38px 24px}.kayinca-brand{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.kayinca-card{animation:none}.kayinca-intro{transition:opacity .2s ease,visibility .2s ease}.kayinca-confetti-piece{animation-duration:.45s!important;animation-delay:0s!important}}
 
 /* Longer, playful grand-opening moment with floating smiles and extra confetti. */
-.kayinca-punchline{margin:-8px auto 22px;max-width:390px;color:#6f5144;font:600 clamp(14px,3.5vw,17px)/1.55 "DM Sans",sans-serif;animation:kayinca-punchline-in .65s .25s both}
-.kayinca-smile{position:absolute;z-index:1;top:var(--smile-start,92%);font-size:clamp(28px,5vw,48px);line-height:1;filter:drop-shadow(0 4px 5px #52351c30);pointer-events:none;animation:kayinca-fly var(--smile-duration,4s) cubic-bezier(.2,.65,.35,1) var(--smile-delay,0s) both}
-@keyframes kayinca-fly{0%{opacity:0;transform:translate3d(0,8vh,0) rotate(-14deg) scale(.55)}12%{opacity:1}55%{transform:translate3d(calc(var(--smile-drift,0px)*-.35),-58vh,0) rotate(15deg) scale(1.12)}100%{opacity:0;transform:translate3d(var(--smile-drift,0px),-125vh,0) rotate(-20deg) scale(.8)}}
-@keyframes kayinca-punchline-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){.kayinca-punchline{font-size:14px;margin-top:-8px}.kayinca-smile{font-size:30px}}
-@media(prefers-reduced-motion:reduce){.kayinca-punchline{animation:none}.kayinca-smile{display:none}}
 
 /* Staged opening reveal and celebratory firework bursts. */
-.kayinca-card h1,.kayinca-greeting,.kayinca-punchline{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.kayinca-card h1{transition-delay:.05s}
-.kayinca-intro.reveal-deal .kayinca-card h1,.kayinca-intro.reveal-smiles .kayinca-greeting,.kayinca-intro.reveal-smiles .kayinca-punchline{opacity:1;transform:translateY(0) scale(1)}
-.kayinca-intro.reveal-smiles .kayinca-greeting{transition-delay:.1s}.kayinca-intro.reveal-smiles .kayinca-punchline{transition-delay:.32s}
-.kayinca-firework{position:absolute;width:46px;height:46px;border-radius:50%;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 5deg,var(--firework-color) 0deg 3deg,transparent 3deg 22deg);mask-image:radial-gradient(circle,#000 0 4%,transparent 75%);animation:kayinca-firework-burst 1.45s cubic-bezier(.1,.7,.1,1) var(--firework-delay,0s) both}
-@keyframes kayinca-firework-burst{0%{opacity:0;transform:scale(.1) rotate(0)}15%{opacity:1}70%{opacity:.9;transform:scale(2.4) rotate(38deg)}100%{opacity:0;transform:scale(3.2) rotate(70deg)}}
-.kayinca-punchline{margin:-8px auto 22px;max-width:390px;color:#6f5144;font:600 clamp(14px,3.5vw,17px)/1.55 "DM Sans",sans-serif}
-@media(prefers-reduced-motion:reduce){.kayinca-card h1,.kayinca-greeting,.kayinca-punchline{transition:none}.kayinca-firework{animation-duration:.5s!important}}
 /* Short first-visit greeting and aligned mobile menu close icon. */
 .luxury-header{border-bottom:0!important;box-shadow:none!important}
 .luxury-header .header-start>.menu-toggle[aria-expanded=true] span{position:absolute;left:50%;top:50%;margin:0;transform-origin:center;transition:transform .18s ease,opacity .18s ease}
 .luxury-header .header-start>.menu-toggle[aria-expanded=true] span:first-child{transform:translate(-50%,-50%) rotate(45deg)}
 .luxury-header .header-start>.menu-toggle[aria-expanded=true] span:nth-child(2){opacity:0;transform:translate(-50%,-50%) scaleX(.2)}
 .luxury-header .header-start>.menu-toggle[aria-expanded=true] span:last-child{transform:translate(-50%,-50%) rotate(-45deg)}
-.kayinca-intro{transition:opacity .25s ease,visibility .25s ease}
-.kayinca-card{padding:clamp(24px,6vw,42px) clamp(20px,5vw,40px)}
-.kayinca-brand{margin-bottom:16px}
-.kayinca-kicker{margin-bottom:8px}
-.kayinca-card h1,.kayinca-greeting{opacity:1;transform:none;transition:none}
-.kayinca-card h1{font-size:clamp(34px,8vw,56px)}
-.kayinca-greeting{margin:14px 0 8px;font-style:normal}
-.kayinca-smiley{display:block;font-size:clamp(36px,9vw,54px);line-height:1}
-@media(max-width:600px){.kayinca-card{padding:34px 22px}.kayinca-card h1{font-size:clamp(32px,9vw,46px)}}
-@media(prefers-reduced-motion:reduce){.kayinca-intro{transition:opacity .2s ease,visibility .2s ease}}
 
 /* Grand finale: photo zoom, playful shake and a smiling shopping call to action. */
-.kayinca-card{width:min(100%,620px);max-height:calc(100svh - 32px);overflow-y:auto;scrollbar-width:thin}
-.kayinca-card h1,.kayinca-greeting{opacity:0;transform:translateY(14px) scale(.96);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
-.kayinca-intro.reveal-deal .kayinca-card h1,.kayinca-intro.reveal-smiles .kayinca-greeting{opacity:1;transform:translateY(0) scale(1)}
-.kayinca-intro.reveal-deal .kayinca-card h1{animation:kayinca-title-pop 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes kayinca-title-pop{0%{opacity:0;transform:scale(.45) rotate(-5deg)}70%{opacity:1;transform:scale(1.12) rotate(2deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-.kayinca-photo{display:none;max-width:min(100%,330px);margin:0 auto 12px;padding:8px;border:1px solid #e2cdbd;border-radius:16px;background:#fffaf4;box-shadow:0 14px 32px #32201622}
-.kayinca-photo img{display:block;width:auto;height:auto;max-width:100%;max-height:36svh;object-fit:contain;margin:auto;border-radius:10px}
-.kayinca-photo figcaption{padding:7px 4px 1px;color:#714b3f;font:700 12px/1.4 "DM Sans",sans-serif}
-.kayinca-intro.reveal-photo .kayinca-photo{display:block;animation:kayinca-photo-pop 1.4s cubic-bezier(.18,.8,.3,1) both}
-@keyframes kayinca-photo-pop{0%{opacity:0;transform:scale(.12) rotate(-11deg)}48%{opacity:1;transform:scale(1.12) rotate(4deg)}61%{transform:scale(1.04) rotate(-4deg)}73%{transform:scale(1.08) rotate(3deg)}86%{transform:scale(.99) rotate(-1.5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
-.kayinca-firework{position:absolute;width:48px;height:48px;border-radius:50%;opacity:0;pointer-events:none;background:repeating-conic-gradient(from 5deg,var(--firework-color) 0deg 3deg,transparent 3deg 22deg);mask-image:radial-gradient(circle,#000 0 4%,transparent 75%);animation:kayinca-firework-burst 1.4s cubic-bezier(.1,.7,.1,1) var(--firework-delay,0s) both}
-@keyframes kayinca-firework-burst{0%{opacity:0;transform:scale(.1) rotate(0)}15%{opacity:1}70%{opacity:.9;transform:scale(2.5) rotate(38deg)}100%{opacity:0;transform:scale(3.2) rotate(70deg)}}
-.kayinca-smile{position:absolute;z-index:1;top:var(--smile-start,92%);font-size:clamp(30px,5vw,50px);line-height:1;filter:drop-shadow(0 4px 5px #52351c30);pointer-events:none;animation:kayinca-fly var(--smile-duration,4s) cubic-bezier(.2,.65,.35,1) var(--smile-delay,0s) both}
-@keyframes kayinca-fly{0%{opacity:0;transform:translate3d(0,8vh,0) rotate(-14deg) scale(.55)}12%{opacity:1}55%{transform:translate3d(calc(var(--smile-drift,0px)*-.35),-58vh,0) rotate(15deg) scale(1.12)}100%{opacity:0;transform:translate3d(var(--smile-drift,0px),-125vh,0) rotate(-20deg) scale(.8)}}
-.kayinca-shop{display:none;align-items:center;justify-content:center;width:fit-content;max-width:100%;margin:8px auto 12px;padding:13px 20px;border-radius:999px;background:#7b3e37;color:#fff;font:700 14px "DM Sans",sans-serif;text-decoration:none;box-shadow:0 8px 20px #6a322d36;animation:kayinca-cta-pop .6s cubic-bezier(.2,.8,.2,1) both}
-.kayinca-intro.reveal-cta .kayinca-shop{display:flex}
-.kayinca-shop:hover{background:#5e2f2a;transform:translateY(-1px)}
-.kayinca-skip{display:block;margin:8px auto 0}
-@keyframes kayinca-cta-pop{from{opacity:0;transform:translateY(12px) scale(.85)}to{opacity:1;transform:translateY(0) scale(1)}}
-@media(max-width:600px){.kayinca-intro{padding:12px}.kayinca-card{padding:26px 18px;max-height:calc(100svh - 24px)}.kayinca-card h1{font-size:clamp(32px,9vw,46px)}.kayinca-photo{max-width:min(100%,250px);padding:6px}.kayinca-photo img{max-height:30svh}.kayinca-photo figcaption{font-size:11px}.kayinca-shop{font-size:13px;padding:12px 17px}}
-@media(prefers-reduced-motion:reduce){.kayinca-firework,.kayinca-smile{display:none!important}.kayinca-photo,.kayinca-card h1,.kayinca-greeting,.kayinca-shop{animation:none!important;transition:none!important}}
+
+/* Yönetim paneli içerik blokları */
+.block-editor{display:grid;gap:14px;margin:18px 0}
+.content-block{border:1px solid #e5dbd1;background:#fffdfa;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.content-block-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee5dc;padding-bottom:10px}
+.content-block-head strong{font-family:var(--serif);font-size:18px}
+.content-block-actions{display:flex;gap:6px}
+.content-block-actions button,.block-add-actions button{border:1px solid #ded2c6;background:#fff;padding:8px 11px;cursor:pointer}
+.content-block label{display:grid;gap:6px}
+.content-block label:nth-of-type(2),.content-block label:nth-of-type(3){grid-column:1/-1}
+.content-block input,.content-block textarea{width:100%}
+.block-image-preview,.admin-image-preview{max-width:180px;max-height:180px;object-fit:cover;border:1px solid #eee;display:block;margin-top:8px}
+.block-add-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.seo-hint{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.content-block{grid-template-columns:1fr}.content-block-head{grid-column:1}.content-block label:nth-of-type(2),.content-block label:nth-of-type(3){grid-column:1}}
+
+.custom-content-blocks{max-width:1120px;margin:0 auto;padding:20px 28px 80px;display:grid;gap:46px}
+.custom-content-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);gap:36px;align-items:center}
+.custom-content-block:nth-child(even){grid-template-columns:minmax(280px,.9fr) minmax(0,1fr)}
+.custom-content-block:nth-child(even) figure{order:2}
+.custom-content-block figure{margin:0;background:#eee5dc;overflow:hidden}
+.custom-content-block img{display:block;width:100%;max-height:560px;object-fit:cover}
+.custom-content-copy h2{font-family:var(--serif);font-size:clamp(26px,3vw,40px);font-weight:500;margin:0 0 14px}
+.custom-content-copy p{color:#675f59;line-height:1.9;white-space:pre-line;margin:0}
+@media(max-width:700px){.custom-content-blocks{padding:8px 18px 54px;gap:30px}.custom-content-block,.custom-content-block:nth-child(even){grid-template-columns:1fr;gap:16px}.custom-content-block:nth-child(even) figure{order:0}}

@@ -353,9 +353,6 @@ body.editorial-home{background:#f6f2eb;color:#2c241f}
 @media (max-width: 760px) {
   .luxury-header .main-nav.menu-open > a,
   .luxury-header .main-nav.menu-open > .nav-products > .nav-products-toggle {
-    font-family: var(--sans) !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important;
+    font: 600 16px/1.4 var(--sans) !important;
   }
 }

@@ -17,9 +17,31 @@ async function derive(password, salt) {
   const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: Uint8Array.from(atob(salt), c=>c.charCodeAt(0)), iterations: 120000, hash: "SHA-256" }, key, 256);
   return b64(bits);
 }
-function originOkay(request) {
+function originOkay(request, env) {
   const origin = request.headers.get("Origin");
-  return !origin || (new URL(origin).host === new URL(request.url).host && new URL(origin).protocol === new URL(request.url).protocol);
+  if (!origin) return true;
+  try {
+    const parsed = new URL(origin), target = new URL(request.url);
+    const allowed = new Set([target.origin, env.PUBLIC_SITE_ORIGIN || "", "https://www.mesturegiyim.com"]);
+    return allowed.has(parsed.origin);
+  } catch { return false; }
+}
+function corsHeaders(origin) {
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-credentials": "true",
+    "access-control-allow-methods": "GET, POST, PUT, PATCH, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "access-control-max-age": "600",
+    "vary": "Origin"
+  };
+}
+function withCors(response, request, env) {
+  const origin=request.headers.get("Origin");
+  if (!origin || !originOkay(request,env)) return response;
+  const headers=new Headers(response.headers);
+  for(const [key,value] of Object.entries(corsHeaders(origin))) headers.set(key,value);
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
 }
 async function siteContent(env) {
   const row = await env.DB.prepare("SELECT value FROM site_content WHERE id = ?").bind("main").first();
@@ -32,10 +54,10 @@ async function currentAdmin(request, env) {
   if (!row || row.expires_at < iso()) { if (row) await env.DB.prepare("DELETE FROM admin_sessions WHERE token_hash=?").bind(tokenHash).run(); return null; }
   return row;
 }
-function requireSameOrigin(request) { return originOkay(request) ? null : text("Forbidden",403); }
+function requireSameOrigin(request,env) { return originOkay(request,env) ? null : text("Forbidden",403); }
 async function api(request, env, url) {
   const path = url.pathname, method = request.method;
-  if (method !== "GET" && method !== "HEAD") { const denied=requireSameOrigin(request); if(denied) return denied; }
+  if (method !== "GET" && method !== "HEAD") { const denied=requireSameOrigin(request,env); if(denied) return denied; }
   if (path === "/api/content" && method === "GET") return json(await siteContent(env));
   if (path === "/api/contact" && method === "POST") {
     const body = await request.json().catch(()=>null);
@@ -123,7 +145,14 @@ export default {
   async fetch(request, env) {
     try {
       const url=new URL(request.url);
-      if(url.pathname.startsWith("/api/")) return await api(request,env,url);
+      if(url.pathname.startsWith("/api/")) {
+        const origin=request.headers.get("Origin");
+        if(request.method==="OPTIONS") {
+          if(!origin || !originOkay(request,env)) return text("Forbidden",403);
+          return new Response(null,{status:204,headers:corsHeaders(origin)});
+        }
+        return withCors(await api(request,env,url),request,env);
+      }
       if(url.pathname.startsWith("/uploads/") && env.ASSETS){const object=await env.ASSETS.get("uploads/"+url.pathname.slice(9));if(!object)return text("Not found",404);return new Response(object.body,{headers:{"content-type":object.httpMetadata?.contentType||"application/octet-stream","cache-control":"public, max-age=31536000, immutable","x-content-type-options":"nosniff"}})}
       let assetPath=decodeURIComponent(url.pathname);if(assetPath==="/")assetPath="/index.html";if(!assetPath.endsWith(".html")&&assetPath!=="/sitemap.xml"){const asset=embeddedFiles[assetPath];if(asset){const body=b64bytes(asset.data);return new Response(request.method==="HEAD"?null:body,{headers:{"content-type":asset.type,"cache-control":asset.type.startsWith("image/")?"public, max-age=31536000, immutable":"public, max-age=300","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"}})}}
       const content=await siteContent(env);
@@ -133,11 +162,13 @@ export default {
       }
       let path=decodeURIComponent(url.pathname),title=content.seoTitle||"Mesture Giyim Rize",description=content.seoDescription||"Rize Mesture Giyim koleksiyonları.",canonical=url.origin+path;
       let category=null,page=null,seoKeywords=content.seoKeywords||'',seoImage=content.seoOgImage||'';
-      if(path.startsWith("/sayfa/")){
-        const slug=path.split("/").filter(Boolean).pop();page=(content.pages||[]).find(p=>p.slug===slug);if(!page)return text("Sayfa bulunamadı",404);path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;seoKeywords=page.seoKeywords||seoKeywords;seoImage=page.image||seoImage;
+      if(path.startsWith("/sayfa/")||(path==="/sayfa.html"&&url.searchParams.has("slug"))){
+        const slug=path.startsWith("/sayfa/")?path.split("/").filter(Boolean).pop():url.searchParams.get("slug");page=(content.pages||[]).find(p=>p.slug===slug);if(!page)return text("Sayfa bulunamadı",404);path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;seoKeywords=page.seoKeywords||seoKeywords;seoImage=page.image||seoImage;
+      } else if(path==="/kategori.html"&&url.searchParams.has("category")){
+        const slug=url.searchParams.get("category");category=(content.categories||[]).find(c=>c.slug===slug)||null;if(!category)return text("Kategori bulunamadı",404);title=category.seoTitle||`${category.name} | Mesture Giyim Rize`;description=category.seoDescription||category.description;seoKeywords=category.seoKeywords||seoKeywords;seoImage=category.image||seoImage;
       } else if(path!=="/"&&!path.includes(".")){
         const slug=path.replace(/^\//,"");page=(content.pages||[]).find(p=>p.slug===slug);if(page){path="/sayfa.html";title=page.seoTitle||`${page.title} | Mesture Giyim Rize`;description=page.seoDescription||page.body?.slice(0,155)||description;seoKeywords=page.seoKeywords||seoKeywords;seoImage=page.image||seoImage;}else return text("Not found",404);
-      } else if(path.endsWith(".html")&&!["/index.html","/koleksiyon.html","/biz-kimiz.html","/iletisim.html","/yonetim.html","/sayfa.html"].includes(path)){
+      } else if(path.endsWith(".html")&&!["/index.html","/koleksiyon.html","/kategori.html","/biz-kimiz.html","/iletisim.html","/yonetim.html","/sayfa.html"].includes(path)){
         const slug=path.slice(1,-5);category=(content.categories||[]).find(c=>c.slug===slug)||null;
         if(category){title=category.seoTitle||`${category.name} | Mesture Giyim Rize`;description=category.seoDescription||category.description;seoKeywords=category.seoKeywords||seoKeywords;seoImage=category.image||seoImage;if(!embeddedFiles[path])path="/kategori.html";}else return text("Sayfa bulunamadı",404);
       }

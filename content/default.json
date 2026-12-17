@@ -89,6 +89,42 @@
       "seoTitle": "Kaşe Kaban | Mesture Giyim Rize",
       "seoDescription": "Rize Mesture Giyim kaşe kaban koleksiyonunda soğuk günlere uygun dış giyim seçeneklerini keşfedin.",
       "seoKeywords": "Kaşe Kaban Rize, Rize Mesture Giyim kaşe kaban"
+    },
+    {
+      "name": "Gömlek",
+      "slug": "gomlek",
+      "description": "Günlük ve şık kombinlere eşlik eden gömlek seçenekleri.",
+      "image": "/assets/tunik.webp",
+      "seoTitle": "Gömlek Koleksiyonu | Mesture Giyim Rize",
+      "seoDescription": "Rize Mesture Giyim gömlek koleksiyonundaki seçenekleri keşfedin.",
+      "seoKeywords": "Rize gömlek, tesettür gömlek Rize"
+    },
+    {
+      "name": "Çarşaf",
+      "slug": "carsaf",
+      "description": "Tesettür giyime uygun çarşaf seçeneklerini inceleyin.",
+      "image": "/assets/anne-giyim.webp",
+      "seoTitle": "Çarşaf Koleksiyonu | Mesture Giyim Rize",
+      "seoDescription": "Mesture Giyim Rize çarşaf koleksiyonunu inceleyin.",
+      "seoKeywords": "Rize çarşaf, tesettür çarşaf Rize"
+    },
+    {
+      "name": "Eşarp",
+      "slug": "esarp",
+      "description": "Farklı stillere eşlik eden eşarp seçenekleri.",
+      "image": "/assets/anne-giyim.webp",
+      "seoTitle": "Eşarp Koleksiyonu | Mesture Giyim Rize",
+      "seoDescription": "Rize Mesture Giyim eşarp koleksiyonunu keşfedin.",
+      "seoKeywords": "Rize eşarp, Mesture eşarp"
+    },
+    {
+      "name": "Şal",
+      "slug": "sal",
+      "description": "Günlük ve özel gün kombinleri için şal seçenekleri.",
+      "image": "/assets/anne-giyim.webp",
+      "seoTitle": "Şal Koleksiyonu | Mesture Giyim Rize",
+      "seoDescription": "Rize Mesture Giyim şal koleksiyonunu keşfedin.",
+      "seoKeywords": "Rize şal, Mesture şal"
     }
   ],
   "products": [
